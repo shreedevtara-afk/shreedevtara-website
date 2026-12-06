@@ -310,3 +310,34 @@ h2{font-weight:600}
 @media (max-width:900px){.plist .row{flex-direction:row;align-items:center}.row-img{width:60px;height:60px;margin-right:6px}}
 .row .opts{margin-top:6px}
 .row .opts .tag{font-size:12px;padding:0 8px;margin:0 4px 0 0;color:var(--green-d);font-weight:600}
+
+/* ---- phones and small tablets: nothing overlaps, rows breathe ---- */
+@media (max-width:900px){
+  .hero{display:block;min-height:0}
+  .hero-body{padding-top:112px;padding-bottom:22px}
+  .hero h1{font-size:clamp(34px,9.5vw,52px)}
+  .hero .lead{font-size:16px}
+  .hero-loc{font-size:14px;align-items:flex-start}
+  .hero-loc::before{margin-top:3px}
+  .hero-contact{position:relative;inset:auto;width:auto;margin:6px 16px 26px;padding:14px 16px;font-size:14px}
+  .hero-contact .loc-btns{display:grid;grid-template-columns:1fr 1fr}
+  .hero-contact .loc-btns .btn{justify-content:center;padding:0 10px}
+  .plist{gap:8px}
+  .plist .row{display:grid;grid-template-columns:60px 1fr;column-gap:14px;row-gap:4px;align-items:start;padding:14px}
+  .plist .row .row-img{grid-row:span 2;margin:0}
+  .plist .row .enq{grid-column:2;margin:2px 0 0}
+  .channels{margin-top:32px;gap:18px}
+  .chan{padding:18px}
+  .chan h3{font-size:26px}
+  .chan .btn{align-self:stretch;justify-content:center}
+  .stats-2 b{font-size:26px}
+  .sec{padding:56px 0}
+  h2{font-size:30px}
+  .ct-btns .btn{flex:1 1 100%;justify-content:center}
+  .credits{padding-right:70px}
+}
+@media (max-width:380px){
+  .brand b{font-size:19px}
+  .brand img{width:42px;height:42px}
+  .hero-contact .loc-btns{grid-template-columns:1fr}
+}

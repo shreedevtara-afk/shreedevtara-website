@@ -26,17 +26,18 @@ document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () 
 
 // video: desktop plays the drone clip if it exists, phones get the still
 function mountVideo(el, autoplay) {
-  const src = el.dataset.video, poster = el.dataset.poster;
+  const phone = matchMedia("(max-width:700px)").matches;   // phones get the portrait cut, if there is one
+  const pick = k => (phone && el.dataset[k + "M"]) || el.dataset[k];
+  const src = pick("video"), poster = pick("poster");
   if (!src) return;
   const img = new Image();
   img.onload = () => { el.style.backgroundImage = `url(${poster})`; el.classList.add("has-media"); };
   img.src = poster;
-  const small = matchMedia("(max-width:700px)").matches || (navigator.connection && navigator.connection.saveData);
-  if (autoplay && small) return;
+  if (autoplay && navigator.connection && navigator.connection.saveData) return;   // data saver: the still only
   fetch(src, { method: "HEAD" }).then(r => {
     if (!r.ok) return;
     const v = document.createElement("video");
-    const end = el.dataset.end;                       // plays once, then fades into this still and stays on it
+    const end = pick("end");                          // plays once, then fades into this still and stays on it
     Object.assign(v, { src, poster, muted: true, loop: !(autoplay && end), playsInline: true, preload: "none" });
     if (autoplay && end) {
       new Image().src = end;
