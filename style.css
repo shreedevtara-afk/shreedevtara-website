@@ -305,8 +305,6 @@ h2{font-weight:600}
 .plist .row{justify-content:flex-start}
 .plist .row > div{flex:1}
 .plist .row .enq{flex:none;margin-left:12px}
-.credits{font-size:12px;opacity:.65;margin-top:10px;padding-bottom:6px}
-.credits a{color:inherit}
 @media (max-width:900px){.plist .row{flex-direction:row;align-items:center}.row-img{width:60px;height:60px;margin-right:6px}}
 .row .opts{margin-top:6px}
 .row .opts .tag{font-size:12px;padding:0 8px;margin:0 4px 0 0;color:var(--green-d);font-weight:600}
@@ -334,7 +332,6 @@ h2{font-weight:600}
   .sec{padding:56px 0}
   h2{font-size:30px}
   .ct-btns .btn{flex:1 1 100%;justify-content:center}
-  .credits{padding-right:70px}
 }
 @media (max-width:380px){
   .brand b{font-size:19px}
